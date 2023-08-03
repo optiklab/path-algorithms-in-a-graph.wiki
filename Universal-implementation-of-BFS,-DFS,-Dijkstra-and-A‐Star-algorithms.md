@@ -1,4 +1,4 @@
-It turns out that well-known algorithms like BFS, DFS, Dijkstra, and A-Star are essentially variations of the same algorithm. 
+It turns out that well-known algorithms like [BFS](https://en.wikipedia.org/wiki/Breadth-first_search), [DFS](https://en.wikipedia.org/wiki/Depth-first_search), [Dijkstra](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm), and [A-Star](https://en.wikipedia.org/wiki/A*_search_algorithm) are essentially variations of the same algorithm. 
 
 In other words, it is possible to implement a universal data structure that can switch between these algorithms without requiring changes to its core components. While there are some limitations to consider, exploring this approach is interesting.
 
@@ -22,6 +22,8 @@ Let's consider a graph with 25 nodes arranged in a 5x5 grid, where we aim to fin
 Each of the mentioned algorithms is capable of achieving this, but they have their own limitations:
 - Both BFS and DFS algorithms operate on unweighted graphs, disregarding edge weights. Although they can find any path, they do not guarantee the optimal path.
 - Both Dijkstra's and A-Star algorithms work on weighted graphs but should not be used with graphs containing negative weights. A-Star is usually faster due to its optimization, which incorporates Euclidean coordinates during path finding.
+
+> In this article, I do not cover the basic concepts, hoping that you are already familiar with them. If the terminology mentioned above seems daunting to you, you should probably learn the basics as well. However, playing around with these code examples can still be exciting.
 
 To account for these limitations, let's assign imaginary coordinates to each node:
 ```
