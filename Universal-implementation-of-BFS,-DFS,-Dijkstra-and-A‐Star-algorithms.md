@@ -25,7 +25,20 @@ Each of the mentioned algorithms is capable of achieving this, but they have the
 
 > In this article, I do not cover the basic concepts, hoping that you are already familiar with them. If the terminology mentioned above seems daunting to you, you should probably learn the basics as well. However, playing around with these code examples can still be exciting.
 
-To account for these limitations, let's assign imaginary coordinates to each node:
+To account for these limitations, let's assign imaginary coordinates to each node (X, Y):
+```
+(0, 0) - (0, 1) - (0, 2) - (0, 3) - (0, 4)
+   |        |        |        |       |
+(1, 0) - (1, 1) - (1, 2) - (1, 3) - (1, 4)
+   |        |        |        |       |
+(2, 0) - (2, 1) - (2, 2) - (2, 3) - (2, 4)
+   |        |        |        |       |
+(3, 0) - (3, 1) - (3, 2) - (3, 3) - (3, 4)
+   |        |        |        |       |
+(4, 0) - (4, 1) - (4, 2) - (4, 3) - (4, 4)
+```
+
+Finally, lets assign some weight for every edge in the graph:
 ```
 (0, 0) -1- (0, 1) -1- (0, 2) -1- (0, 3) -2- (0, 4)
    |          |          |          |         |
