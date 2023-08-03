@@ -163,25 +163,24 @@ Finally, the algorithm itself. Essentially, it is a combination of all three alg
   nodeColor[start] = BLACK;
   ptrShortestPath->at(start) = 0;
 
-  while (!customQueue.isEmpty())
+  while (!customQueue.isEmpty()) // Traverse nodes starting from start node.
   {
     int current = customQueue.getFirst();
 
-    if (current == finish)
+    if (current == finish) // If we found finish node, then let's print full path.
     {
-      // Print path
       vector<int> path;
 
       int cur = finish;
       path.push_back(cur);
 
-      while (previousVertex[cur] != -1)
+      while (previousVertex[cur] != -1) // Recover path node by node.
       {
         cur = previousVertex[cur];
         path.push_back(cur);
       }
 
-      reverse(path.begin(), path.end());
+      reverse(path.begin(), path.end()); // Since we are at the finish node, reverse list to be at start.
 
       return path;
     }
@@ -191,14 +190,14 @@ Finally, the algorithm itself. Essentially, it is a combination of all three alg
       int to = graph.Edges[current][neighbourIndex].first;
       int weight = graph.Edges[current][neighbourIndex].second;
 
-      if (nodeColor[to] == WHITE)
+      if (nodeColor[to] == WHITE) // If node is not yet visited.
       {
-        nodeColor[to] = GREY;
+        nodeColor[to] = GREY; // Mark node as "in progress".
         customQueue.insert(to);
         previousVertex[to] = current;
-        ptrShortestPath->at(to) = ptrShortestPath->at(current) + weight;
+        ptrShortestPath->at(to) = ptrShortestPath->at(current) + weight; // Calculate cost of moving to this node.
       }
-      else
+      else // Select the most optimal route.
       {
         if (ptrShortestPath->at(to) > ptrShortestPath->at(current) + weight)
         {
