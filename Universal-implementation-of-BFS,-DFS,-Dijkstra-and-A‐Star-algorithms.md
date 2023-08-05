@@ -115,6 +115,7 @@ Essentially, it closely resembles a typical A-Star or Dijkstra algorithm. First,
 - Keep track of the current distance of the shortest path from the start node to each node in the collection.
 - Store a list of pairs of previous-next nodes that allows us to reconstruct the final path afterward.
 
+[main.cpp#L18](https://github.com/optiklab/path-algorithms-in-a-graph/blob/ecb090ce3f0fe8395e2c7360873bd9b0fd899d15/main.cpp#L18)
 ```C++
 const int INF = 1000000;
 const int WHITE = 0;
@@ -156,6 +157,7 @@ Next, we need to initialize our data structure. By using the code provided in th
 
 Finally, the algorithm itself. Essentially, it is a combination of all three algorithms with some additional checks. We initialize a "customQueue" and execute the algorithm until it becomes empty. When examining each neighboring node in the graph, we enqueue every node that potentially needs to be traversed next. Then, we call the getFirst() method, which extracts only one node that should be traversed next in the algorithm. 
 
+[main.cpp#L48](https://github.com/optiklab/path-algorithms-in-a-graph/blob/ecb090ce3f0fe8395e2c7360873bd9b0fd899d15/main.cpp#L48)
 ```C++
   customQueue.insert(start);
   nodeColor[start] = BLACK;
@@ -215,7 +217,7 @@ Up until this point, the implementation does not differ significantly from other
 
 ## BFS queue
 
-Let's take a closer look at the inner workings of our queue data structure. The queue interface for BFS is the simplest one:
+Let's take a closer look at the inner workings of our queue data structure. The queue interface for BFS is the simplest one. [bfsQueue.h#L11](https://github.com/optiklab/path-algorithms-in-a-graph/blob/ecb090ce3f0fe8395e2c7360873bd9b0fd899d15/bfsQueue.h#L11):
 
 ```C++
 #include <queue>
@@ -266,7 +268,7 @@ If we consider weights, the final cost of this path will be 11. However, remembe
 
 ## DFS queue
 
-DFS doesn't look very different. We only replace the STD queue with a stack:
+DFS doesn't look very different. We only replace the STD queue with a stack. [dfsStack.h#L11](https://github.com/optiklab/path-algorithms-in-a-graph/blob/ecb090ce3f0fe8395e2c7360873bd9b0fd899d15/dfsStack.h#L11):
 
 ```C++
 #include <stack>
@@ -314,7 +316,7 @@ DFS finds the path 24<-23<-22<-21<-20<-15<-10<-5<-0 with a cost of 15 (it doesn'
 
 Now, Dijkstra's algorithm is the most well-known greedy search algorithm in a graph. Despite its known limitations (inability to handle negative paths, cycles, etc.), it remains popular and efficient enough.
 
-It is important to note that the getFirst() method in this implementation uses a greedy approach to select nodes for traversal:
+It is important to note that the getFirst() method in this implementation uses a greedy approach to select nodes for traversal. [dijkstraQueue.h#L17](https://github.com/optiklab/path-algorithms-in-a-graph/blob/ecb090ce3f0fe8395e2c7360873bd9b0fd899d15/dijkstraQueue.h#L17):
 
 ```C++
 #include <queue>
@@ -388,7 +390,7 @@ Dijkstra's algorithm finds the SHORTEST and most OPTIMAL path 24<-19<-18<-13<-12
 ```
 ## A-Star
 
-The A-Star algorithm is particularly suited for cases where a path is sought in a Euclidean space with coordinates, such as maps. This is why it is widely used in games. It not only utilizes a "blind" greedy search based on minimal weights but also considers the Euclidean distance to the goal. As a result, it is usually much more efficient than Dijkstra's algorithm in practical scenarios (refer to [my other GitHub project](https://github.com/optiklab/path-algorithms-on-a-grid-map) for more details).
+The A-Star algorithm is particularly suited for cases where a path is sought in a Euclidean space with coordinates, such as maps. This is why it is widely used in games. It not only utilizes a "blind" greedy search based on minimal weights but also considers the Euclidean distance to the goal. As a result, it is usually much more efficient than Dijkstra's algorithm in practical scenarios (refer to [my other GitHub project](https://github.com/optiklab/path-algorithms-on-a-grid-map) for more details). [aStarQueue.h#L18](https://github.com/optiklab/path-algorithms-in-a-graph/blob/ecb090ce3f0fe8395e2c7360873bd9b0fd899d15/aStarQueue.h#L18):
 
 ```C++
 class aStarQueue : public pathFindingBase
