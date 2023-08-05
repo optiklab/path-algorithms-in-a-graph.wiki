@@ -477,4 +477,14 @@ The above implementation uses a vector<T> (a dynamic array []) within our univer
 
 While this sample is useful for grasping the overall idea that all four algorithms are not fundamentally different, the devil lies in the details. Implementing all four algorithms efficiently using a universal data structure is challenging.
 
-For optimal performance (which is typically the primary concern in 99% of cases), more effort should be directed towards optimizations. For example, it makes a lot of sense to use priority queue instead of an array for both Dijkstra's and A-Start algorithms. But I will leave it as is for now (you may find an examples in my other projects). Therefore, use these examples primarily to gain a conceptual understanding, rather than for production purposes.
+For optimal performance (which is typically the primary concern in 99% of cases), more effort should be directed towards optimizations. For example, it makes a lot of sense to use priority queue instead of an array for both Dijkstra's and A-Star algorithms. 
+
+Speaking about optimizations of A-Star algorithm, it makes a lot of sense to mention a few links that will open a deep world of optimizations: [A* Optimizations and Improvements by Lucho Suaya](https://lucho1.github.io/JumpPointSearch/) and [JPS+: Over 100x Faster than A* by Steve Rabin](https://www.gdcvault.com/play/1022094/JPS-Over-100x-Faster-than).
+
+## Final word
+
+The goal of this article was to show how relevant all traversing algorithms are to each other. But example of a graph used in this article is definitely too simplistic to demonstrate the real differences in performance among these algorithms. Therefore, use these examples primarily to gain a conceptual understanding, rather than for production purposes.
+
+If you are interested in exploring the potential of these algorithms, please read my next article based on [my other project](https://github.com/optiklab/path-algorithms-on-a-grid-map), which implements these algorithms efficiently and employs a more visual approach with a wide range of test data.
+
+Stay tuned!
