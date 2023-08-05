@@ -148,9 +148,7 @@ Next, we need to initialize our data structure. By using the code provided in th
   //dfsStack customQueue; // UNCOMMENT TO USE DFS
   //bfsQueue customQueue; // UNCOMMENT TO USE BFS 
   //dijkstraQueue customQueue(ptrShortestPath); // UNCOMMENT TO USE DIJKSTRA
-  //dijkstraPriorityQueue customQueue(ptrShortestPath); // UNCOMMENT TO USE DIJKSTRA on priority queue
   //aStarQueue customQueue(finishX, finishY, ptrGraph, ptrShortestPath); // UNCOMMENT TO USE A-STAR on vector
-  aStarPriorityQueue customQueue(finishX, finishY, ptrGraph, ptrShortestPath); // UNCOMMENT TO USE A-STAR on priority queue
 
   // END OF TODO
   /////////////////////////////////////////////////
